@@ -1,0 +1,1 @@
+import{_ as t,o as s,c as a,aa as c}from"./fqZssvhQ.js";const o={},n={class:"min-h-screen bg-slate-900 text-slate-100"};function r(e,l){return s(),a("div",n,[c(e.$slots,"default")])}const d=t(o,[["render",r]]);export{d as default};
