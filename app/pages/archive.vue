@@ -10,6 +10,7 @@ type Item = {
   fingerprint: string | null
   uploaded_at: string
   reviewed_at: string | null
+  piece_count: number | null
   status: 'approved' | 'rejected'
   reject_reason: string | null
 }
@@ -96,6 +97,7 @@ function fmt(s: string | null) {
               <th class="px-3 py-2 text-left">编号</th>
               <th class="px-3 py-2 text-left">缩略图</th>
               <th class="px-3 py-2 text-left">上传者</th>
+              <th class="px-3 py-2 text-left">难度</th>
               <th class="px-3 py-2 text-left">审核时间</th>
               <th class="px-3 py-2 text-left">状态</th>
               <th class="px-3 py-2 text-left">操作</th>
@@ -108,6 +110,7 @@ function fmt(s: string | null) {
                 <img :src="item.url" class="w-14 h-14 object-cover rounded bg-slate-900" />
               </td>
               <td class="px-3 py-2 text-slate-300">{{ item.uploader || '匿名' }}</td>
+              <td class="px-3 py-2 text-slate-300">{{ item.piece_count || '—' }}</td>
               <td class="px-3 py-2 text-slate-400">{{ fmt(item.reviewed_at) }}</td>
               <td class="px-3 py-2">
                 <span

@@ -9,6 +9,7 @@ type PendingItem = {
   uploaded_at: string
   width: number | null
   height: number | null
+  piece_count: number | null
 }
 
 const { data, refresh, pending } = await useFetch<{ items: PendingItem[] }>('/api/admin/pending', { default: () => ({ items: [] }) })
@@ -83,6 +84,7 @@ function shortFp(fp: string | null) {
           <img :src="item.url" :alt="String(item.id)" class="w-full aspect-square object-cover bg-slate-900" />
           <div class="p-3 text-xs text-slate-400 space-y-1">
             <div class="truncate">👤 {{ item.uploader || '匿名' }}</div>
+            <div>🧩 难度 {{ item.piece_count || '—' }} 块</div>
             <div>🕒 {{ fmtTime(item.uploaded_at) }}</div>
             <div>🔑 {{ shortFp(item.fingerprint) }}</div>
           </div>
