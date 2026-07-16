@@ -34,3 +34,18 @@ runtimeConfig: {
 
 ## 数据库
 表结构见 `SETUP.md`，与主项目一致，时间字段全部 `BIGINT`(ms)。
+
+## Vercel 部署坑：不要用本地 prebuilt
+
+**症状**：部署后所有 SSR 路由 500，日志报 `Cannot find package 'vue-bundle-renderer'` 或 `@vue/shared`。
+
+**根因**：`vercel --prod` 在有 `.output` 目录时会尝试上传本地 prebuilt，但本地 `.output/server/node_modules` 不完整，云端 serverless function 加载时找不到依赖。
+
+**正确做法**：
+```bash
+rm -rf .vercel/output .output
+vercel --prod --yes --force
+```
+`--force` 让 Vercel 云端从源码重新 install + build，依赖树完整。
+
+**日常验证**：部署完立即 `curl -sS -o /dev/null -w "%{http_code}\n" https://xxx/login`，200 才算成功。
